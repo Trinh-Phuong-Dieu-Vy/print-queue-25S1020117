@@ -20,11 +20,21 @@ def xem_hang_doi():
     return tong_trang
 
 def in_tiep():
-    pass
+    global giay_con
+    if not hang_doi:
+        return -1
+    lenh_dau = hang_doi[0]
+    if giay_con < lenh_dau["so_trang"]:
+        return -1
+    hang_doi.pop(0)
+    giay_con -= lenh_dau["so_trang"]
+    return lenh_dau["so_trang"] * GIA_TRANG
 
 if __name__ == "__main__":
     print("Hàng đợi in phòng máy")
-    print("Tổng trang khi hàng đợi trống:", xem_hang_doi())
-    print("Gửi lệnh SV01 (10 trang):", gui_lenh_in("25S1020117", 10))
-    print("Gửi lệnh SV02 (15 trang):", gui_lenh_in("SV02", 15))
-    print("Tổng số trang đang chờ:", xem_hang_doi())
+    print("In khi hàng đợi trống:", in_tiep())
+    gui_lenh_in("25S1020117", 15)
+    gui_lenh_in("SV02", 20)
+    print("Tổng trang đang chờ:", xem_hang_doi())
+    print("Tiền in lệnh 1 (15 trang):", in_tiep(), "| Giấy còn:", giay_con)
+    print("In lệnh 2 (20 trang, chỉ còn 15 tờ):", in_tiep(), "| Giấy còn:", giay_con)
