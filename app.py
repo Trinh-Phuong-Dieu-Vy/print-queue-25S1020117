@@ -24,7 +24,7 @@ def in_tiep():
 
 if __name__ == "__main__":
     print("Hàng đợi in phòng máy")
-    print("Gửi lệnh hợp lệ SV01 (10 trang):", gui_lenh_in("25S1020117", 10))
-    print("Gửi trùng SV01:", gui_lenh_in("25S1020117", 5))
-    print("Gửi vượt quá số trang (25):", gui_lenh_in("SV02", 25))
-    print("Gửi số trang bằng 0:", gui_lenh_in("SV02", 0))
+    print("Tổng trang khi hàng đợi trống:", xem_hang_doi())
+    print("Gửi lệnh SV01 (10 trang):", gui_lenh_in("25S1020117", 10))
+    print("Gửi lệnh SV02 (15 trang):", gui_lenh_in("SV02", 15))
+    print("Tổng số trang đang chờ:", xem_hang_doi())
